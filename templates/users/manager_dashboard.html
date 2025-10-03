@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto mt-10">
+  <h2 class="text-2xl font-bold mb-6">Manager Dashboard</h2>
+
+  <ul class="space-y-4">
+    <li>
+      <a href="{% url 'add_product' %}" 
+         class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+         ➕ Add New Product
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'product_list' %}" 
+         class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+         📦 View Products
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'order_list' %}" 
+         class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">
+         🛒 View Orders
+      </a>
+    </li>
+  </ul>
+</div>
+{% endblock %}

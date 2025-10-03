@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6 bg-white rounded shadow">
+  <h2 class="text-2xl font-bold mb-4">Orders Dashboard</h2>
+
+  {% if orders %}
+    <table class="w-full border-collapse border">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="border p-2 text-left">Order ID</th>
+          <th class="border p-2 text-left">Customer</th>
+          <th class="border p-2 text-left">Items</th>
+          <th class="border p-2 text-left">Total</th>
+          <th class="border p-2 text-left">Status</th>
+          <th class="border p-2">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr class="hover:bg-gray-50">
+          <td class="border p-2">#{{ order.id }}</td>
+          <td class="border p-2">{{ order.user.username }}</td>
+          <td class="border p-2">
+            <ul>
+              {% for item in order.items.all %}
+                <li>{{ item.product.name }} (x{{ item.quantity }})</li>
+              {% endfor %}
+            </ul>
+          </td>
+          <td class="border p-2 font-bold">₦{{ order.total }}</td>
+          <td class="border p-2">
+            <span id="status-{{ order.id }}">{{ order.status }}</span>
+          </td>
+          <td class="border p-2">
+            <select
+              hx-post="{% url 'update_order_status' order.id %}"
+              hx-target="#status-{{ order.id }}"
+              hx-swap="outerHTML"
+              class="border rounded px-2 py-1 text-sm"
+              name="status"
+            >
+              <option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+              <option value="Processing" {% if order.status == "Processing" %}selected{% endif %}>Processing</option>
+              <option value="Shipped" {% if order.status == "Shipped" %}selected{% endif %}>Shipped</option>
+              <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

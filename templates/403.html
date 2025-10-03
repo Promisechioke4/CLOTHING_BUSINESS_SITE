@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex flex-col items-center justify-center text-center mt-20">
+  <h1 class="text-6xl font-bold text-red-600">403</h1>
+  <h2 class="text-2xl font-semibold mt-4">Access Denied</h2>
+  <p class="mt-2 text-gray-600">
+    Sorry {{ user.username }}, you don’t have permission to view this page.
+  </p>
+  <div class="mt-6">
+    {% if user.is_authenticated %}
+      {% if user.role == "Manager" %}
+        <a href="{% url 'manager_dashboard' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Go to Dashboard</a>
+      {% else %}
+        <a href="{% url 'customer_dashboard' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Go to Home</a>
+      {% endif %}
+    {% else %}
+      <a href="{% url 'login' %}" class="bg-blue-600 text-white px-4 py-2 rounded">Login</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.description }}</p>
+  <p>Price: ₦{{ product.price }}</p>
+
+  <!-- Manager-only controls -->
+  {% if user.is_authenticated and user.role == "Manager" %}
+    <a href="{% url 'product_update' product.pk %}" class="btn btn-warning">Edit</a>
+    <form action="{% url 'product_delete' product.pk %}" method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  {% endif %}
+
+  <a href="{% url 'product_list' %}">Back to list</a>
+{% endblock %}

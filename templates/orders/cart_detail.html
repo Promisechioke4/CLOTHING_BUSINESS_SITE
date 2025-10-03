@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+
+  <div class="bg-white shadow rounded p-4">
+    <ul>
+      {% for item in order.items.all %}
+        <li class="border-b py-2 flex justify-between">
+          <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+          <span>₦{{ item.subtotal }}</span>
+        </li>
+      {% empty %}
+        <li class="py-2 text-gray-600">Your cart is empty.</li>
+      {% endfor %}
+    </ul>
+
+    <p class="mt-4 font-bold text-lg">Total: ₦{{ order.total }}</p>
+
+    {% if order.items.count > 0 %}
+      <a href="#" class="inline-block mt-4 bg-green-600 text-white px-4 py-2 rounded">
+        Proceed to Checkout
+      </a>
+    {% endif %}
+  </div>
+{% endblock %}

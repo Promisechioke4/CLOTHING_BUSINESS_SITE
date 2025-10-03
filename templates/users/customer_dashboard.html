@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white shadow p-6 rounded">
+    <h2 class="text-2xl font-bold mb-4">Customer Dashboard</h2>
+    <a href="{% url 'cart_detail' %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">View Cart / Orders</a>
+</div>
+{% endblock %}
